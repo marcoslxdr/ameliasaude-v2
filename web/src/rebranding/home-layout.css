@@ -1,0 +1,190 @@
+.home-page {
+  --section-gutter: clamp(24px, 5vw, 80px);
+  --section-content-width: 1280px;
+  --section-spacing: clamp(64px, 7vw, 104px);
+}
+
+.home-page .story-editorial {
+  max-width: none;
+  padding: var(--section-spacing) var(--section-gutter);
+}
+
+.home-page .story-editorial-inner {
+  max-width: var(--section-content-width);
+  border: 0;
+  padding-top: 0;
+}
+
+.home-page .telemedicine-section {
+  display: block;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: var(--section-spacing) 0;
+}
+
+.home-page .telemedicine-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .7fr) minmax(0, .8fr);
+  align-items: center;
+  gap: 44px;
+  width: min(var(--section-content-width), calc(100% - 2 * var(--section-gutter)));
+  margin: 0 auto;
+}
+
+.home-page .contact-section {
+  padding: var(--section-spacing) var(--section-gutter);
+}
+
+.home-page .contact-section > .section-heading,
+.home-page .contact-grid {
+  max-width: var(--section-content-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Slightly smaller display titles for notebook and desktop viewports. */
+@media (min-width: 1024px) {
+  .home-page .hero h1 {
+    font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+  }
+
+  .home-page .story-editorial h2 {
+    font-size: clamp(3.25rem, 5vw, 4.5rem);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .home-page .story-editorial h2 {
+    font-size: 3.25rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .home-page {
+    --section-gutter: 32px;
+  }
+
+  .home-page .telemedicine-shell {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: 50px;
+  }
+
+  .home-page .telemedicine-list {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .home-page {
+    --section-gutter: 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-page .telemedicine-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+
+  .home-page .telemedicine-visual {
+    width: 260px;
+    max-width: 100%;
+    margin: 10px auto;
+  }
+
+  .home-page .telemedicine-visual img {
+    width: min(220px, 100%);
+  }
+
+  .home-page .chip-top {
+    right: 0;
+  }
+
+  .home-page .chip-bottom {
+    left: 0;
+  }
+
+  .home-page .telemedicine-list {
+    display: flex;
+    grid-column: auto;
+    gap: 29px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 540px) {
+  .home-page {
+    --section-gutter: 18px;
+  }
+}
+
+.home-page .telemedicine-macbook {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 0 7%;
+  grid-column: 1 / -1;
+  justify-self: center;
+  box-sizing: border-box;
+}
+.telemedicine-macbook-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 5px solid #19181c;
+  border-bottom-width: 9px;
+  border-radius: 11px 11px 3px 3px;
+  background: #d8d5d0 url('/assets/teleconsulta-medica-brasileira.jpg') center / cover no-repeat;
+  box-shadow: 0 0 0 1px #cbc9cd;
+}
+.telemedicine-macbook-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0 44% auto;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: #19181c;
+}
+.home-page .telemedicine-visual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  justify-items: center;
+  gap: 18px 8px;
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+.home-page .telemedicine-visual .telemedicine-chip {
+  position: static;
+  transform: none;
+  padding: 6px 12px;
+}
+.macbook-deck {
+  position: relative;
+  aspect-ratio: 4 / 1;
+  padding: 2% 7% 1%;
+  box-sizing: border-box;
+  border-radius: 2px 2px 8px 8px;
+  border-bottom: 3px solid #84848d;
+  background: linear-gradient(115deg, #aaaab4, #e9e8ec 45%, #b2b2bd);
+  transform-origin: center top;
+  transform: perspective(350px) rotateX(42deg);
+  box-shadow: 0 6px 9px #21152940;
+}
+.macbook-keys { display: grid; height: 69%; gap: 4%; }
+.macbook-keys > div { display: flex; gap: 1%; }
+.macbook-keys i { flex-basis: 0; border-radius: 2px; background: #292832; }
+.macbook-trackpad { margin: 1% auto 0; width: 33%; height: 25%; border: 1px solid #96959e; border-radius: 3px; }
+.telemedicine-macbook-screen > span {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #2c203cdb;
+  color: white;
+  font-size: 11px;
+}

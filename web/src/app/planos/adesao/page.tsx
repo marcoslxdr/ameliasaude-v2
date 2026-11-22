@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { App } from "@/rebranding/App.jsx";
+import { serviceSchema, SITE_URL } from "@/lib/planos-schema";
+
+const PAGE_URL = `${SITE_URL}/planos/adesao`;
+
+export const metadata: Metadata = {
+  title: "Plano de saúde coletivo por adesão no Rio de Janeiro",
+  description:
+    "Plano de saúde coletivo por adesão Amélia Saúde via entidades de classe no Rio de Janeiro. Para profissionais e famílias elegíveis.",
+  alternates: { canonical: "/planos/adesao" },
+  openGraph: {
+    title: "Plano coletivo por adesão | Amélia Saúde",
+    description:
+      "Modalidade por adesão via sindicatos, conselhos e associações no Rio de Janeiro e Grande Rio.",
+    url: PAGE_URL,
+    type: "website",
+  },
+};
+
+const serviceJsonLd = serviceSchema("adesao");
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Planos", item: `${SITE_URL}/planos` },
+    { "@type": "ListItem", position: 3, name: "Por adesão", item: PAGE_URL },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Preciso de CNPJ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Não para a modalidade por adesão. O caminho típico é o vínculo com uma entidade de classe homologada.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Qualquer categoria profissional entra?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Não. A elegibilidade depende das entidades e categorias aceitas no produto vigente.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Posso levar a família?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Dependentes podem ser incluídos conforme as regras do contrato e da entidade.",
+      },
+    },
+  ],
+};
+
+export default function PlanosAdesaoPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <App initialPath="/planos/adesao" />
+    </>
+  );
+}
