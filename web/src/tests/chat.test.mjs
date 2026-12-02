@@ -4,7 +4,7 @@ import { chatFlowUrl, isChatRequestSameOrigin, parseChatRequest, relayAmeliaChat
 
 const body = { action: "start", department: "sales" };
 const fixture = () => ({ brand: "amelia", department: "sales", token: "opaque-session", messages: [{ id: "greeting", text: "Olá" }], input: { kind: "text", placeholder: "Mensagem" }, handoff: false, crmSynced: false });
-const options = { endpoint: "https://crm.example.com/api/agent/webchat/flow", secret: "REDACTED_FOR_BACKUP", clientKey: "a".repeat(64) };
+const options = { endpoint: "https://crm.example.com/api/agent/webchat/flow", secret: "test-server-secret", clientKey: "a".repeat(64) };
 
 test("same-origin browser works when Next normalizes localhost, foreign origin is blocked", () => {
   const request = headers => new Request("http://localhost:3411/api/chat", { headers: { host: "127.0.0.1:3411", ...headers } });
