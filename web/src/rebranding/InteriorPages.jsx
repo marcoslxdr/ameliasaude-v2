@@ -6,7 +6,6 @@ import { products, compareRows, planDetailCopy } from './data/plans';
 import { providers, networkUpdatedAt } from './data/provider-network';
 import { getPublishedPosts, getPostBySlug, getCategories, getAllTags } from './data/blog';
 import { legalPages } from './data/legal';
-import beneficiaryGuidance from './data/beneficiary-guidance.json';
 import './interior.css';
 
 const knownPaths = ['/planos', '/planos/empresarial', '/planos/adesao', '/rede-credenciada', '/blog', ...Object.keys(legalPages)];
@@ -149,16 +148,6 @@ function NetworkDirectory() {
       </section>
       <section className="interior-results" aria-live="polite" aria-label="Resultados da busca">{hasNetwork && !searched && <p className="interior-network-status">Preencha os filtros acima para encontrar prestadores na sua região.</p>}{hasNetwork && searched && <><h2>{results.length === 0 ? 'Nenhum prestador encontrado' : `${results.length} ${results.length === 1 ? 'prestador encontrado' : 'prestadores encontrados'}`}</h2>{results.length === 0 ? <p>Tente alterar a especialidade, o município ou o bairro e busque novamente.</p> : <><div className="interior-provider-grid">{results.slice((page - 1) * PROVIDERS_PER_PAGE, page * PROVIDERS_PER_PAGE).map(provider => <article className="interior-provider-card" key={provider.id}><p className="interior-eyebrow">{provider.serviceType} · {provider.specialty}{provider.area ? ` · ${provider.area}` : ''}</p><h3>{provider.name}</h3><p className="interior-provider-address"><MapPin size={17} strokeWidth={1.5} aria-hidden="true" /><span>{provider.address}, {provider.neighborhood}, {provider.city} – {provider.state}</span></p>{provider.phone && <a className="interior-text-link" href={`tel:${provider.phone.replace(/\D/g, '')}`}><Phone size={16} aria-hidden="true" />{provider.phone}</a>}</article>)}</div><Pager page={page} pages={pages} change={setPage} /></>}</>}</section>
       <aside className="interior-network-help"><div><h2>Precisa de ajuda para encontrar um prestador?</h2><p>Nossa equipe pode confirmar a rede vigente do seu produto e orientar sua busca antes do atendimento.</p></div><a className="interior-button interior-button-outline" href="tel:08000210777"><Phone size={17} aria-hidden="true" />Ligar para a Central de Atendimento</a></aside>
-      <section id="duvidas-do-beneficiario" className="beneficiary-guidance" aria-labelledby="beneficiary-guidance-title">
-        <h2 id="beneficiary-guidance-title">Dúvidas sobre rede e atendimento</h2>
-        {beneficiaryGuidance.map(({ id, question, answer, source, url }) => (
-          <details key={id}>
-            <summary>{question}</summary>
-            <p>{answer}</p>
-            <a href={url}>{source}</a>
-          </details>
-        ))}
-      </section>
     </div>
   </div>;
 }
