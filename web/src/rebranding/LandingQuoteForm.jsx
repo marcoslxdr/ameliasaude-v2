@@ -20,7 +20,6 @@ function LandingQuoteFlow({ selectedIntent, onIntentChange }) {
   const previousStage = useRef(`${selectedIntent}:1:false`);
   const [step, setStep] = useState(1);
   const [lives, setLives] = useState(0);
-  const [more, setMore] = useState(false);
   const [ages, setAges] = useState([]);
   const [contact, setContact] = useState(emptyContact);
   const [errors, setErrors] = useState({});
@@ -31,7 +30,6 @@ function LandingQuoteFlow({ selectedIntent, onIntentChange }) {
   const resetFlow = () => {
     setStep(1);
     setLives(0);
-    setMore(false);
     setAges([]);
     setContact(emptyContact());
     setErrors({});
@@ -52,15 +50,14 @@ function LandingQuoteFlow({ selectedIntent, onIntentChange }) {
     }
   }, [selectedIntent, step, success]);
 
-  const chooseLives = (amount, extra = false) => {
+  const chooseLives = amount => {
     if (!selectedIntent || (selectedIntent === 'empresarial' && amount < 2)) return;
     setLives(amount);
-    setMore(extra);
     setAges(previous => previous.length === amount ? previous : Array(amount).fill(''));
     setErrors({});
     setStep(2);
     resetSubmission();
-    trackQuoteStep('cotacao_step_vidas', amount, extra, selectedIntent);
+    trackQuoteStep('cotacao_step_vidas', amount, false, selectedIntent);
   };
 
   const nextStep = () => {
@@ -73,12 +70,12 @@ function LandingQuoteFlow({ selectedIntent, onIntentChange }) {
     setErrors({});
     setStep(3);
     resetSubmission();
-    trackQuoteStep('cotacao_step_idades', lives, more, selectedIntent);
+    trackQuoteStep('cotacao_step_idades', lives, false, selectedIntent);
   };
 
   const submit = async event => {
     event.preventDefault();
-    const result = await submitQuote({ contact, lives, ages, more, website, intent: selectedIntent });
+    const result = await submitQuote({ contact, lives, ages, more: false, website, intent: selectedIntent });
     if (result.status === 'busy') return;
     const nextErrors = result.errors || {};
     setErrors(nextErrors);
@@ -103,11 +100,11 @@ function LandingQuoteFlow({ selectedIntent, onIntentChange }) {
   const subtitle = step === 1
     ? selectedIntent ? 'Escolha a quantidade de pessoas que você quer incluir.' : 'Escolha um caminho antes de informar a quantidade de vidas.'
     : step === 2
-      ? more ? 'Informe as 10 primeiras idades. O restante alinhamos no WhatsApp.' : 'Informe a idade de cada pessoa para encontrar a faixa da proposta.'
+      ? 'Informe a idade de cada pessoa para encontrar a faixa da proposta.'
       : 'WhatsApp é o principal. E-mail é opcional.';
   const minimum = selectedIntent === 'empresarial' ? 2 : 1;
   const selectedLabel = selectedIntent === 'empresarial' ? 'Empresa com CNPJ' : 'Por adesão';
-  const livesLabel = more ? '10 ou mais vidas' : `${lives} ${lives === 1 ? 'vida' : 'vidas'}`;
+  const livesLabel = `${lives} ${lives === 1 ? 'vida' : 'vidas'}`;
 
   return <div className="quote-form">
     <div className="quote-progress" aria-label={`Etapa ${step} de 3`}>
@@ -130,11 +127,11 @@ function LandingQuoteFlow({ selectedIntent, onIntentChange }) {
             : 'Empresarial via CNPJ ou adesão via entidade de classe. A elegibilidade depende do produto.'}
       </p>
       {selectedIntent ? <>
-        <p className="quote-label">Quantas vidas? ({minimum} a 10 ou mais)</p>
+        <p className="quote-label">Quantas vidas? ({minimum} a 10)</p>
         <div className="lives-grid" role="group" aria-label="Quantidade de vidas">
           {Array.from({ length: 11 - minimum }, (_, index) => minimum + index).map(amount => <button type="button" key={amount} onClick={() => chooseLives(amount)}>{amount}</button>)}
         </div>
-        <button type="button" className="more-lives" onClick={() => chooseLives(10, true)}>10 ou mais vidas</button>
+        <p className="lp-intent-help">Para 11 ou mais pessoas, fale com a equipe no WhatsApp.</p><a className="button button-purple" href={`${QUOTE_WHATSAPP_URL}?text=${encodeURIComponent("Olá! Gostaria de uma cotação para 11 ou mais pessoas.")}`} target="_blank" rel="noopener noreferrer">Solicitar para 11 ou mais pessoas <ArrowRight size={18} aria-hidden="true" /></a><p className="lp-intent-help">No WhatsApp, informe a quantidade e envie sua mensagem.</p>
       </> : null}
     </> : step === 2 ? <>
       <p className="lp-intent-help">{selectedLabel}</p>

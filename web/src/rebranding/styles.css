@@ -215,3 +215,9 @@ main:focus{outline:none}
 .menu-service-links{display:flex;flex-wrap:wrap;gap:14px 28px;max-width:930px;margin:25px auto 0}
 .menu-service-links a{display:inline-flex;align-items:center;gap:12px;font-size:13px;color:#e8dfef}
 .menu-service-links a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Acesso direto para beneficiários na primeira tela. */
+.hero-actions{flex-wrap:wrap}
+.hero .hero-portal{background:#4b326b;border-color:#fff;color:#fff}
+.hero .hero-portal:hover{background:#36204f}
+@media(max-width:600px){.hero-actions .hero-portal{grid-column:1 / -1;min-height:54px}}

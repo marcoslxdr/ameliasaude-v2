@@ -1,0 +1,30 @@
+[
+  {
+    "id": "agendamento",
+    "question": "O que faço se não encontrar horário na rede?",
+    "answer": "Se não conseguir marcar pela rede no prazo indicado pela ANS para o atendimento de que precisa, peça à Central da Amélia uma alternativa. Anote a data e o protocolo. Ao consultar a tabela da ANS, procure pelo tipo de atendimento: o prazo considera a especialidade, e um profissional específico pode ter outra disponibilidade.",
+    "source": "Consultar prazos de atendimento na ANS",
+    "url": "https://www.gov.br/ans/pt-br/assuntos/consumidor/prazos-maximos-de-atendimento"
+  },
+  {
+    "id": "cobertura",
+    "question": "Como verifico se meu plano cobre um exame?",
+    "answer": "Veja na carteirinha ou no contrato qual é o tipo do seu plano, como ambulatorial ou hospitalar. A ANS orienta como consultar o Rol de Procedimentos para esse tipo de cobertura. Com o nome do exame e os dados do seu plano em mãos, consulte a Amélia sobre as condições aplicáveis ao seu caso.",
+    "source": "Consultar as orientações da ANS sobre cobertura",
+    "url": "https://www.gov.br/ans/pt-br/assuntos/consumidor/o-que-o-seu-plano-de-saude-deve-cobrir-1"
+  },
+  {
+    "id": "cadastro",
+    "question": "Como confiro o endereço cadastrado de uma clínica?",
+    "answer": "No Cadastro Nacional de Estabelecimentos de Saúde (CNES), pesquise pelo nome da unidade e confira o município para distinguir clínicas com nomes parecidos. Abra a ficha para ver o endereço cadastrado. Para saber se a unidade atende pelo seu plano, consulte a rede da Amélia e confirme a disponibilidade antes de ir.",
+    "source": "Pesquisar estabelecimento no CNES",
+    "url": "https://estabelecimentos.saude.gov.br/pages/estabelecimentos/consulta.jsp"
+  },
+  {
+    "id": "reclamacao",
+    "question": "Já falei com a operadora e meu problema continua. Onde reclamo?",
+    "answer": "Você pode registrar uma reclamação sobre o plano na ANS. Descreva o que aconteceu e informe o protocolo do contato com a operadora, se o tiver. Pelo serviço oficial, você pode acompanhar a resposta e informar se o problema foi resolvido.",
+    "source": "Registrar ou acompanhar reclamação na ANS",
+    "url": "https://www.gov.br/pt-br/servicos/receber-reclamacoes-sobre-possiveis-praticas-irregulares-de-operadoras-de-planos-privados-de-assistencia-a-saude-inclusive-administradoras-de-beneficios"
+  }
+]

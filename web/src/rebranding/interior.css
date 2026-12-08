@@ -210,3 +210,10 @@
 @media(prefers-reduced-motion:reduce){.interior-page *{scroll-behavior:auto!important;transition:none!important}}
 
 @media(max-width:520px){.interior-page .interior-legal-summary h2{font-size:12px;line-height:1.4}.interior-legal-nav>div{flex-wrap:wrap;overflow:visible}}
+
+.beneficiary-guidance { margin: 3rem 0; scroll-margin-top: 7rem; max-width: 54rem; }
+.beneficiary-guidance h2 { margin-bottom: 1.5rem; }
+.beneficiary-guidance details { border-bottom: 1px solid #d7cfe3; padding-bottom: .75rem; }
+.beneficiary-guidance summary { cursor: pointer; padding: 1rem 0 .5rem; font-size: 1.125rem; }
+.beneficiary-guidance p { margin: .5rem 0; line-height: 1.65; }
+.beneficiary-guidance a { text-decoration: underline; text-underline-offset: .2em; }

@@ -11,7 +11,7 @@ const CITY_LABEL_LINES = {
   'belford-roxo': ['Belford', 'Roxo'],
 };
 
-export function NetworkSection({ openSalesChat }) {
+export function NetworkSection() {
   return <section id="rede" className="nw-section" aria-labelledby="nw-title">
     <div className="nw-shell">
       <figure className="nw-rio-photo">
@@ -33,9 +33,9 @@ export function NetworkSection({ openSalesChat }) {
             </li>;
           })}
         </ul>
-        <button type="button" onClick={openSalesChat} className="nw-cta" aria-haspopup="dialog" aria-controls="amelia-chat">
+        <a href="/rede-credenciada" className="nw-cta">
           Conheça nossa rede <ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" />
-        </button>
+        </a>
         <details className="nw-credits">
           <summary>Créditos das fotos dos municípios</summary>
           <p>Fotografias redimensionadas e recortadas para exibição.</p>
