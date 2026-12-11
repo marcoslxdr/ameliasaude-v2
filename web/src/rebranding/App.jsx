@@ -3,6 +3,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { Home } from './Home.jsx';
+import { ChristmasDecor } from './ChristmasDecor.jsx';
 import { QuoteForm } from './QuoteForm.jsx';
 import { Footer } from './Footer.jsx';
 import { ClosingStack } from './ClosingStack.jsx';
@@ -104,8 +105,9 @@ export function App({initialPath = '/'}) {
   const isHeroHeader=isHome&&!scrolled;
   const pageNavLinks=isLanding?landingNavLinks:navLinks;
   const pageQuoteAction=isLanding?()=>navigate('/landing#lp-cotacao'):openQuote;
-  return <>
+  return <div className="christmas-mode">
     <a href="#main-content" className="skip-link">Ir para o conteúdo</a>
+    <ChristmasDecor />
     <header className={`site-header ${isHeroHeader?'header-on-hero':'header-solid'}`}>
       <div className="header-brand"><button className="menu-toggle icon-button" aria-label="Abrir menu" aria-expanded={menuOpen} onClick={()=>setMenuOpen(true)}><Menu size={22} strokeWidth={1.4}/></button><SiteLink href="/" navigate={navigate} className="logo-link" aria-label="Amélia Saúde — início"><img src={isHeroHeader?'/assets/logo-amelia-site-branca.png':'/assets/logo-amelia-site.png'} width="132" height="54" alt="Amélia Saúde"/></SiteLink></div>
       <nav aria-label="Menu principal" className="desktop-navigation">{pageNavLinks.map(([label,href])=><SiteLink key={href} href={href} navigate={navigate} aria-current={href===path?'page':undefined}>{label}</SiteLink>)}</nav>
@@ -120,5 +122,5 @@ export function App({initialPath = '/'}) {
     {menuOpen?<Dialog label="Menu de navegação" onClose={closeMenu} className="menu-dialog"><div className="menu-top"><img src="/assets/logo-amelia-site-branca.png" width="150" height="61" alt="Amélia Saúde"/><button className="icon-button" aria-label="Fechar menu" onClick={closeMenu}><X size={28} strokeWidth={1.4}/></button></div><nav aria-label="Menu completo"><SiteLink href="/" navigate={navigate}>Início <ArrowRight/></SiteLink>{pageNavLinks.map(([label,href])=><SiteLink key={href} href={href} navigate={navigate}>{label}<ArrowRight/></SiteLink>)}{!isLanding&&<><SiteLink href="/blog" navigate={navigate}>Blog <ArrowRight/></SiteLink></>}</nav>{!isLanding&&<div className="menu-service-links"><a href="https://ameliasaude.plataforma-beneficiario.mosiaomnichannel.com.br/" target="_blank" rel="noopener noreferrer">Portal do beneficiário <ArrowRight size={16}/></a><a href="tel:08000210777">Central de Atendimento <ArrowRight size={16}/></a><a href="https://planodesaude.ameliasaude.com.br/PlanodeSaude/" target="_blank" rel="noopener noreferrer">Prestador <ArrowRight size={16}/></a></div>}<div className="menu-bottom"><SiteLink href="/#contato" navigate={navigate} className="button button-white">Fale conosco <ArrowRight size={20}/></SiteLink><a href="https://www.instagram.com/ameliasauderj/" target="_blank" rel="noopener noreferrer" aria-label="Amélia Saúde no Instagram">Instagram</a></div></Dialog>:null}
     {quoteOpen?<Dialog label="Simule seu plano" onClose={closeQuote} className="quote-dialog"><div className="quote-dialog-top"><span className="eyebrow">Simule seu plano</span><button className="icon-button" aria-label="Fechar cotação" onClick={closeQuote}><X size={23}/></button></div><QuoteForm navigate={navigate}/></Dialog>:null}
     <AmeliaChatWidget ref={chatRef} hideLauncher initialDepartment="sales" />
-  </>;
+  </div>;
 }
