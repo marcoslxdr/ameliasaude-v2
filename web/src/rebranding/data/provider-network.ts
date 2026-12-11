@@ -15,7 +15,7 @@ export type Provider = {
   area?: string;
 };
 
-// Dados fornecidos pela Amélia Saúde em 03/11/2026 para publicação no guia.
+// Dados fornecidos pela Amélia Saúde em 11/12/2026 para publicação no guia.
 export const providers: Provider[] = networkData as Provider[];
 
-export const networkUpdatedAt = "3 de novembro de 2026";
+export const networkUpdatedAt = "11 de dezembro de 2026";
