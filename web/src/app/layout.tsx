@@ -65,12 +65,14 @@ export const metadata: Metadata = {
     siteName: "Amélia Saúde",
     locale: "pt_BR",
     type: "website",
+    images: [{ url: "/amelia-video-poster.jpg", width: 720, height: 1280, alt: "Amélia Saúde, planos empresariais e por adesão no Rio de Janeiro" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Amélia Saúde — Planos empresariais e por adesão",
     description:
       "Planos empresariais e por adesão no Rio de Janeiro: rede credenciada e atendimento sem burocracia.",
+    images: ["/amelia-video-poster.jpg"],
   },
 };
 
