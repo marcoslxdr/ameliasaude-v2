@@ -109,7 +109,7 @@ export function App({initialPath = '/'}) {
     <header className={`site-header ${isHeroHeader?'header-on-hero':'header-solid'}`}>
       <div className="header-brand"><button className="menu-toggle icon-button" aria-label="Abrir menu" aria-expanded={menuOpen} onClick={()=>setMenuOpen(true)}><Menu size={22} strokeWidth={1.4}/></button><SiteLink href="/" navigate={navigate} className="logo-link" aria-label="Amélia Saúde — início"><img src={isHeroHeader?'/assets/logo-amelia-site-branca.png':'/assets/logo-amelia-site.png'} width="132" height="54" alt="Amélia Saúde"/></SiteLink></div>
       <nav aria-label="Menu principal" className="desktop-navigation">{pageNavLinks.map(([label,href])=><SiteLink key={href} href={href} navigate={navigate} aria-current={href===path?'page':undefined}>{label}</SiteLink>)}</nav>
-      {isLanding?<SiteLink href="/#contato" navigate={navigate} className="button button-purple header-quote">Fale conosco <ArrowRight size={17} strokeWidth={1.5}/></SiteLink>:<a href="https://ameliasaude.plataforma-beneficiario.mosiaomnichannel.com.br/" className="button button-purple header-quote" target="_blank" rel="noopener noreferrer">Portal do beneficiário <ArrowRight size={17} strokeWidth={1.5}/></a>}
+      <SiteLink href="/#contato" navigate={navigate} className="button button-purple header-quote">Fale conosco <ArrowRight size={17} strokeWidth={1.5}/></SiteLink>
     </header>
     <ClosingStack enabled={isHome}>
     <main ref={mainRef} id="main-content" tabIndex={-1}>

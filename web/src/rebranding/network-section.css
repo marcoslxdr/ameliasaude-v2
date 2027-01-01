@@ -233,3 +233,65 @@
 @media (prefers-reduced-motion: reduce) {
   .nw-cta { transition: none; }
 }
+
+/* Principais prestadores (pedido do Marcelo, 17/12/2026) */
+.nw-providers-title {
+  margin: 4px 0 16px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.nw-providers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 10px;
+  width: 100%;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.nw-provider figure {
+  margin: 0;
+}
+
+.nw-provider-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.nw-provider-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.nw-provider figcaption {
+  margin-top: 8px;
+  min-height: 2.5em;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 800px) {
+  .nw-providers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 540px) {
+  .nw-providers { gap: 10px 8px; }
+  .nw-provider-logo { height: 60px; padding: 8px; border-radius: 10px; }
+  .nw-provider figcaption { font-size: 11px; }
+}
