@@ -13,18 +13,18 @@ const CITY_LABEL_LINES = {
 
 // Principais prestadores, na nomenclatura e ordem passadas pelo Marcelo (17/12/2026).
 const PROVIDERS = [
-  { name: 'Hospital Quali Ipanema', logo: '/assets/prestadores/quali-ipanema.png' },
-  { name: 'Policlínica de Botafogo', logo: '/assets/prestadores/policlinica-botafogo.png' },
-  { name: 'Hospital Americancor', logo: '/assets/prestadores/americancor.png' },
-  { name: 'Hospital Irajá', logo: '/assets/prestadores/hospital-iraja.png' },
-  { name: 'Hospital São Matheus', logo: '/assets/prestadores/sao-matheus.png' },
-  { name: 'Clinica Total Kids', logo: '/assets/prestadores/total-kids.png' },
-  { name: 'Hospital Prontonil', logo: '/assets/prestadores/prontonil.png' },
-  { name: 'Hospital Daniel Lipp', logo: '/assets/prestadores/daniel-lipp.png' },
-  { name: 'Casa de saúde Terezinha de Jesus', logo: '/assets/prestadores/terezinha-de-jesus.png' },
-  { name: 'Laboratório Eliel Figueiredo', logo: '/assets/prestadores/eliel-figueiredo.png' },
-  { name: 'Laboratório Riolabor', logo: '/assets/prestadores/riolabor.png' },
-  { name: 'Laboratório Dimagem', logo: '/assets/prestadores/dimagem.png' },
+  { name: 'Hospital Quali Ipanema', logo: '/assets/prestadores/quali-ipanema.svg' },
+  { name: 'Policlínica de Botafogo', logo: '/assets/prestadores/policlinica-botafogo.svg' },
+  { name: 'Hospital Americancor', logo: '/assets/prestadores/americancor.svg' },
+  { name: 'Hospital Irajá', logo: '/assets/prestadores/hospital-iraja.svg' },
+  { name: 'Hospital São Matheus', logo: '/assets/prestadores/sao-matheus.svg' },
+  { name: 'Clinica Total Kids', logo: '/assets/prestadores/total-kids.svg' },
+  { name: 'Hospital Prontonil', logo: '/assets/prestadores/prontonil.svg' },
+  { name: 'Hospital Daniel Lipp', logo: '/assets/prestadores/daniel-lipp.svg' },
+  { name: 'Casa de saúde Terezinha de Jesus', logo: '/assets/prestadores/terezinha-de-jesus.svg' },
+  { name: 'Laboratório Eliel Figueiredo', logo: '/assets/prestadores/eliel-figueiredo.svg' },
+  { name: 'Laboratório Riolabor', logo: '/assets/prestadores/riolabor.svg' },
+  { name: 'Laboratório Dimagem', logo: '/assets/prestadores/dimagem.svg' },
 ];
 
 export function NetworkSection() {
