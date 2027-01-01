@@ -11,6 +11,22 @@ const CITY_LABEL_LINES = {
   'belford-roxo': ['Belford', 'Roxo'],
 };
 
+// Principais prestadores, na nomenclatura e ordem passadas pelo Marcelo (17/12/2026).
+const PROVIDERS = [
+  { name: 'Hospital Quali Ipanema', logo: '/assets/prestadores/quali-ipanema.svg' },
+  { name: 'Policlínica de Botafogo', logo: '/assets/prestadores/policlinica-botafogo.svg' },
+  { name: 'Hospital Americancor', logo: '/assets/prestadores/americancor.svg' },
+  { name: 'Hospital Irajá', logo: '/assets/prestadores/hospital-iraja.svg' },
+  { name: 'Hospital São Matheus', logo: '/assets/prestadores/sao-matheus.svg' },
+  { name: 'Clinica Total Kids', logo: '/assets/prestadores/total-kids.svg' },
+  { name: 'Hospital Prontonil', logo: '/assets/prestadores/prontonil.svg' },
+  { name: 'Hospital Daniel Lipp', logo: '/assets/prestadores/daniel-lipp.svg' },
+  { name: 'Casa de saúde Terezinha de Jesus', logo: '/assets/prestadores/terezinha-de-jesus.svg' },
+  { name: 'Laboratório Eliel Figueiredo', logo: '/assets/prestadores/eliel-figueiredo.svg' },
+  { name: 'Laboratório Riolabor', logo: '/assets/prestadores/riolabor.svg' },
+  { name: 'Laboratório Dimagem', logo: '/assets/prestadores/dimagem.svg' },
+];
+
 export function NetworkSection() {
   return <section id="rede" className="nw-section" aria-labelledby="nw-title">
     <div className="nw-shell">
@@ -32,6 +48,19 @@ export function NetworkSection() {
               </figure>
             </li>;
           })}
+        </ul>
+        <h3 className="nw-providers-title">Principais prestadores da rede</h3>
+        <ul className="nw-providers" aria-label="Principais prestadores credenciados">
+          {PROVIDERS.map(provider => (
+            <li key={provider.name} className="nw-provider">
+              <figure>
+                <span className="nw-provider-logo">
+                  <img src={provider.logo} alt={`Logomarca ${provider.name}`} loading="lazy" decoding="async" />
+                </span>
+                <figcaption>{provider.name}</figcaption>
+              </figure>
+            </li>
+          ))}
         </ul>
         <a href="/rede-credenciada" className="nw-cta">
           Conheça nossa rede <ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" />
